@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishwanth Kondra - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            background: #0f0f1e;
+        }
+
+        /* Animated Background with Image */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: -2;
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://lh3.googleusercontent.com/d/1HY4R6bVyAqW43fvaVPzOSKkawYK-GNQR');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(252, 70, 107, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(99, 179, 237, 0.3) 0%, transparent 50%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 2rem;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: photoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .hero .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-info a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            color: #fff;
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .education-card h3 {
+            font-size: 1.8rem;
+            color: #a8edea;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .degree {
+            font-size: 1.3rem;
+            color: #fff;
+            margin: 1rem 0;
+        }
+
+        .education-card .score {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.4);
+        }
+
+        .skill-card h3 {
+            color: #a8edea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .project-card h3 {
+            color: #a8edea;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Traits Section */
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .trait-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+            color: #fff;
+        }
+
+        .trait-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        .trait-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Languages & Interests */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .info-card h3 {
+            color: #a8edea;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 0.8rem 0;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 30, 0.95);
+            padding: 2rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="data:image/jpeg;base64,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" alt="VISHWANTH" class="profile-photo">
+            <h1>KONDRA VISHWANTH</h1>
+            <p class="tagline">Mechanical Engineer | Problem Solver | Tech Enthusiast</p>
+            <div class="contact-info">
+                <a href="tel:+916305593008">📞 +91 63055 93008</a>
+                <a href="mailto:vishwanthkondra2@gmail.com">✉️ Email Me</a>
+                <a href="https://www.linkedin.com/in/vishwanth-kondra-41511b31b" target="_blank">🔗 LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content fade-in">
+            <p>Motivated Mechanical Engineering graduate eager to apply academic knowledge to real-world applications. Quick learner with strong problem-solving abilities, effective communication skills, and a collaborative mindset. Passionate about innovation and technology, with hands-on experience in embedded systems, machine learning, and engineering design.</p>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card fade-in">
+                <h3>Guru Nanak Institutions Technical Campus, Hyderabad</h3>
+                <p class="degree">B.Tech in Mechanical Engineering</p>
+                <p class="score">CGPA: 6.5 | 2020 - 2024</p>
+            </div>
+            <div class="education-card fade-in">
+                <h3>SR Junior College, Warangal</h3>
+                <p class="degree">Intermediate</p>
+                <p class="score">Percentage: 75% | 2018 - 2020</p>
+            </div>
+            <div class="education-card fade-in">
+                <h3>Tejaswi High School, Warangal</h3>
+                <p class="degree">SSC</p>
+                <p class="score">CGPA: 9.3 | 2017 - 2018</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>💻 Programming</h3>
+                <p>Java, SQL</p>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🌐 Web Technologies</h3>
+                <p>HTML, CSS</p>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🗄️ Databases</h3>
+                <p>Oracle PL/SQL</p>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>🔧 Design & Testing</h3>
+                <p>CAD, CAM, HIL Testing, SIL Testing</p>
+            </div>
+            <div class="skill-card fade-in">
+                <h3>⚡ Embedded Systems</h3>
+                <p>Arduino</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <h3>🔥 HAZ on Weld Joints</h3>
+                <p>Analyzed the impact of Heat Affected Zone (HAZ) on welded joints, focusing on strength, durability, and performance under different welding conditions.</p>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🛒 Arduino Shopping Trolley Robot</h3>
+                <p>Designed and developed an Arduino-based automated shopping trolley using sensors and control logic to improve user assistance and shopping efficiency.</p>
+            </div>
+            <div class="project-card fade-in">
+                <h3>🚗 Pothole Detection System</h3>
+                <p>Developed a computer vision-based system using mobile camera input to detect road potholes. Integrated with Google Maps to log real-time locations and automatically record GPS coordinates for efficient road maintenance tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="traits">
+        <h2 class="section-title">Personal Traits</h2>
+        <div class="traits-grid">
+            <div class="trait-card fade-in">
+                <div class="trait-icon">🚀</div>
+                <p>Highly motivated and eager to learn new technologies</p>
+            </div>
+            <div class="trait-card fade-in">
+                <div class="trait-icon">🤝</div>
+                <p>Ability to work independently as well as in a team environment</p>
+            </div>
+            <div class="trait-card fade-in">
+                <div class="trait-icon">⚡</div>
+                <p>Quick to adapt and learn new tools and technologies</p>
+            </div>
+            <div class="trait-card fade-in">
